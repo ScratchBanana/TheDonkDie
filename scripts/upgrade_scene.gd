@@ -129,6 +129,7 @@ func set_card_data(upgrade_name: String, data: Array):
 	upgrade_desc.text += GameData.format_upgrade(stat_to_upgrade, upgrade_value)
 
 func _ready() -> void:
+	MessageBus.emit_signal("cancel_dialogue")
 	chip_indicator.show()
 	GameData.connect("update_ui", update_ui)
 	MessageBus.connect("pause_for_dialogue", pause_buttons)
@@ -373,7 +374,9 @@ func _on_take_button_pressed() -> void:
 	tween.tween_property(button_vbox, "modulate:a", 0.0, 0.2).from(1.0)
 	await tween.finished
 	tween.kill()
+	await Blackout.black_out()
 	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	Blackout.black_in()
 
 func make_purchase(cost) -> bool:
 	if (GameData.chip_count < cost):

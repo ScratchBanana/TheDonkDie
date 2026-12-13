@@ -21,6 +21,7 @@
 [ext_resource type="StyleBox" uid="uid://8pm43x3tcpnk" path="res://art/ui/button_press.tres" id="11_iko6q"]
 [ext_resource type="StyleBox" uid="uid://0uuqbqk0ef3j" path="res://art/ui/button_hover.tres" id="12_l0kjk"]
 [ext_resource type="Shader" uid="uid://cnif3c4w20ilt" path="res://art/ui/vignette.gdshader" id="12_www54"]
+[ext_resource type="AudioStream" uid="uid://bso4p4k2kl7mb" path="res://art/sfx/Shop-Music-Casino-Jazz.mp3" id="22_1wguf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tl8oa"]
 shader = ExtResource("2_www54")
@@ -292,6 +293,7 @@ offset_bottom = 183.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(126, 183)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_y53tw")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/upgrade" unique_id=1890233978]
@@ -313,6 +315,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 0
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.1254902, 0.16078432, 0.27058825, 1)
 theme_override_fonts/normal_font = ExtResource("6_2bn62")
 theme_override_font_sizes/normal_font_size = 28
@@ -331,6 +334,7 @@ texture = ExtResource("1_3q44q")
 custom_minimum_size = Vector2(0, 175)
 layout_mode = 2
 size_flags_vertical = 8
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rm2iy")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/upgrade/MarginContainer/VBoxContainer/Panel" unique_id=1603867755]
@@ -347,6 +351,7 @@ theme_override_constants/margin_bottom = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/upgrade/MarginContainer/VBoxContainer/Panel/MarginContainer" unique_id=460762631]
 layout_mode = 2
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.1254902, 0.16078432, 0.27058825, 1)
 theme_override_fonts/normal_font = ExtResource("7_pm4ds")
 theme_override_font_sizes/normal_font_size = 24
@@ -360,6 +365,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6lrrn")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/upgrade/card_back" unique_id=125025685]
@@ -376,6 +382,7 @@ theme_override_constants/margin_bottom = 10
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/upgrade/card_back/MarginContainer" unique_id=588492031]
 layout_mode = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w761f")
 
 [node name="white_flash" type="ColorRect" parent="CanvasLayer/Control" unique_id=674411566]
@@ -463,6 +470,11 @@ text = "TAKE"
 
 [node name="box_anims" type="AnimationPlayer" parent="." unique_id=692678]
 libraries/ = SubResource("AnimationLibrary_iglgs")
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=263394343]
+stream = ExtResource("22_1wguf")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="pressed" from="CanvasLayer/Control/button_vbox/hit_button" to="." method="_on_hit_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/button_vbox/redraw_button" to="." method="_on_redraw_button_pressed"]

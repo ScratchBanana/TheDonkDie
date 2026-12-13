@@ -79,6 +79,7 @@ func throw_card():
 		dir = (predict_pos - enemy.global_position).normalized()
 	card_instance.global_position = landing_pos
 	card_instance.velocity = dir.normalized() * card_speed
+	MessageBus.emit_signal("play_sfx", "boss_card_throw")
 
 func update(delta: float):
 	sprite.scale = lerp(sprite.scale, Vector2.ONE, 8.0 * delta)

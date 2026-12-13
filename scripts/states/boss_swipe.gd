@@ -34,7 +34,12 @@ func enter():
 	disable_hitboxes(true)
 	
 	landing_pos = Vector2((id * 2 - 1) * 414.0, 260.0)
-	idle_pos.x *= -(id * 2 - 1)
+	
+	if (id == 0):
+		idle_pos.x = -414.0
+	else:
+		idle_pos.x = 414.0
+	
 	var tween = get_tree().create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CIRC)
 	var dist = (landing_pos - Vector2((id * 2 - 1) * idle_pos.x, idle_pos.y)).length()
 	var t = dist / 400.0
@@ -48,6 +53,7 @@ func enter():
 	var target_pos = Vector2(-landing_pos.x, landing_pos.y)
 	tween = get_tree().create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CIRC)
 	tween.tween_property(enemy, "global_position", target_pos, 1.0).from(landing_pos)
+	MessageBus.emit_signal("play_sfx", "boss_swipe")
 	for i in range(3):
 		MessageBus.emit_signal("spawn_enemy", enemy.global_position, 1)
 		await get_tree().create_timer(0.333).timeout

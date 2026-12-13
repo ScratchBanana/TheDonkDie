@@ -57,7 +57,7 @@ func tween_spawn_enemy(count: int):
 func tween_enable_hitbox(flag: bool):
 	hurtbox.monitoring = flag
 	if (flag):
-		await get_tree().create_timer(0.08).timeout
+		await get_tree().create_timer(0.1).timeout
 	hitbox_collider.disabled = !flag
 
 func update(delta: float):

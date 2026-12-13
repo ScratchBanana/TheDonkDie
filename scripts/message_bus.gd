@@ -15,3 +15,4 @@ signal hand_killed
 #--- utilities ---#
 signal play_sfx
 signal pause_for_dialogue
+signal cancel_dialogue

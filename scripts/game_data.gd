@@ -14,7 +14,7 @@ var dealer_throw_card_speed = 1000.0
 var num_cards_thrown = 3
 var dealer_idle_wait_time = 2.0
 var phase = 1
-var dealer_health = 2.0
+var dealer_health = 15.0
 
 #--- player stats ---#
 var speed: float = 400.0

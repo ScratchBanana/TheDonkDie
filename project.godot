@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="CrankedTo11"
+run/main_scene="uid://48gim81v3m1d"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
 config/icon="res://icon.svg"
@@ -20,6 +21,7 @@ config/icon="res://icon.svg"
 MessageBus="*uid://t02v2vmp71cl"
 DialogueManager="*uid://db4hqq1aohrwg"
 GameData="*uid://ccv71xo7lh61m"
+Blackout="*uid://ch7mjhpl1r87f"
 
 [display]
 

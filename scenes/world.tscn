@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c86x5ygb7cvvt" path="res://scripts/enemy_pool.gd" id="5_qfnet"]
 [ext_resource type="PackedScene" uid="uid://dnxv7swsoyk5o" path="res://scenes/hand.tscn" id="7_i7141"]
 [ext_resource type="Script" uid="uid://y70nnbarpmyt" path="res://scripts/audio_manager.gd" id="8_4mrxx"]
+[ext_resource type="AudioStream" uid="uid://dpvy3mqcecyw3" path="res://art/sfx/Boss-Fight-Music.mp3" id="8_7r4gi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
 size = Vector2(92, 836)
@@ -135,3 +136,8 @@ id = 1
 
 [node name="cam" type="Camera2D" parent="." unique_id=1906735480]
 zoom = Vector2(0.8, 0.8)
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=967366990]
+stream = ExtResource("8_7r4gi")
+volume_db = -5.0
+autoplay = true

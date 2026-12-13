@@ -34,7 +34,7 @@ var bullet_speed = 700.0
 var facing_dir: int = -1
 var old_facing_dir: int = -1
 
-var can_input = true
+var can_input = false
 
 func _ready() -> void:
 	setup_stats()
@@ -96,7 +96,10 @@ func _process(delta: float) -> void:
 	
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
+	MessageBus.emit_signal("cancel_dialogue")
+	await Blackout.black_out()
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/upgrade_scene.tscn")
+	Blackout.black_in()
 
 func jump():
 	MessageBus.emit_signal("play_sfx", "player_jump")
