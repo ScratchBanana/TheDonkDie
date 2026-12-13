@@ -11,6 +11,7 @@ signal collect_chips
 signal shake_camera
 signal activate_hand
 signal deactivate_hand
+signal hand_killed
 #--- utilities ---#
 signal play_sfx
 signal pause_for_dialogue

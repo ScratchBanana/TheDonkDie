@@ -63,8 +63,6 @@ hframes = 4
 position = Vector2(0, -26.5)
 shape = SubResource("RectangleShape2D_4s6jo")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=565446868]
-
 [node name="hurtbox" type="Area2D" parent="." unique_id=1982290219]
 position = Vector2(0, -16)
 collision_layer = 0

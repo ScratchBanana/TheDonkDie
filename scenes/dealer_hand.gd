@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal killed
+
 const MAX_HEALTH: float = 100.0
 
 var health: float
@@ -31,25 +33,8 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 		health -= body.get_dmg()
 		sprite_flash()
 		if (health <= 0):
-			if (GameData.get_dealer_phase() == 1):
-				if (id == 0):
-					MessageBus.emit_signal("deactivate_hand", 0)
-					MessageBus.emit_signal("deactivate_hand", 1)
-					await DialogueManager.open_dialogue("Dealer", [
-						"*Huff Huff Huff*",
-						"It seems you can stand your own against my normal attacks...",
-						"But let's see how you do when they're...",
-						"[shake rate=20.0 level=5 connected=1]CRANKED[/shake]",
-						"[shake rate=30.0 level=6 connected=1]TO[/shake]",
-						"[shake rate=40.0 level=7 connected=1]ELEVEN!![/shake]"
-					])
-					GameData.set_dealer_phase(2)
-					MessageBus.emit_signal("activate_hand", 0)
-					MessageBus.emit_signal("activate_hand", 1)
-					health = GameData.dealer_health
-			else:
-				print("killed hand: " + str(id))
-				queue_free()
+			MessageBus.emit_signal("hand_killed")
+			MessageBus.emit_signal("deactivate_hand", id)
 
 func sprite_flash() -> void:
 	var tween: Tween = get_tree().create_tween()

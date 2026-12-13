@@ -8,6 +8,7 @@ signal proceed
 var can_proceed: bool = false
 var can_skip: bool = false
 var skip: bool = false
+var speaking: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,8 +23,13 @@ func _unhandled_input(_event: InputEvent) -> void:
 			emit_signal("proceed")
 
 func open_dialogue(n: String, lines: Array[String]):
+	#--- if already speaking, don't open dialogue ---#
+	if (speaking):
+		return
+	
 	#--- initial setup + animation ---#
 	can_skip = false
+	speaking = true
 	skip = false
 	MessageBus.emit_signal("pause_for_dialogue", true)
 	speaker_name.text = n
@@ -66,4 +72,5 @@ func close_dialogue(line_length: int):
 	speaker_name.text = ""
 	dialogue_label.text = ""
 	speaker_name.modulate.a = 0
+	speaking = false
 	MessageBus.emit_signal("pause_for_dialogue", false)

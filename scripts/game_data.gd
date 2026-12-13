@@ -8,6 +8,9 @@ var chip_count: int = 0
 var smash_wait_time = 0.8
 var chase_speed = 300.0
 var num_bugs_smash_spawns = 1
+var dealer_throw_wait_time = 0.6
+var dealer_throw_move_speed = 200.0
+var dealer_throw_card_speed = 1000.0
 var num_cards_thrown = 3
 var dealer_idle_wait_time = 2.0
 var phase = 1
@@ -19,7 +22,7 @@ var attack: float = 1.0
 var max_cool_down = 0.3
 var bullet_speed = 700.0
 
-var enemy_drop_value = 5
+var enemy_drop_value = 10
 
 var player_died_yet = false
 
@@ -53,8 +56,7 @@ var upgrade_pool: Array[int] = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# change to false when ready!
-	player_died_yet = true
+	player_died_yet = false
 	chip_count = 0
 	set_dealer_phase(1)
 	MessageBus.connect("collect_chips", change_chip_count)
@@ -124,12 +126,24 @@ func get_percentage(base, value) -> float:
 
 func set_dealer_phase(value: int):
 	phase = value
-	if (phase == 2):
+	if (value == 2):
 		smash_wait_time = 0.6
-		chase_speed = 500.0
+		chase_speed = 400.0
 		num_bugs_smash_spawns = 2
+		dealer_throw_wait_time = 0.3
+		dealer_throw_move_speed = 2000.0
+		dealer_throw_card_speed = 900.0
 		num_cards_thrown = 5
 		dealer_idle_wait_time = 1.0
+	elif (value == 1):
+		smash_wait_time = 0.8
+		chase_speed = 300.0
+		num_bugs_smash_spawns = 1
+		dealer_throw_wait_time = 0.6
+		dealer_throw_move_speed = 1000.0
+		dealer_throw_card_speed = 800.0
+		num_cards_thrown = 3
+		dealer_idle_wait_time = 2.0
 
 func get_dealer_phase() -> int:
 	return phase

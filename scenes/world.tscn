@@ -2,19 +2,66 @@
 
 [ext_resource type="Script" uid="uid://cnyh6nh2jh31m" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://cmsfe861mbqrp" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="Texture2D" uid="uid://dr53ixeimrrio" path="res://art/sprites/Arena-MFG-Jam.png" id="2_4mrxx"]
 [ext_resource type="Script" uid="uid://ctesjeyhergpu" path="res://scripts/bullet_pool.gd" id="4_k0juu"]
-[ext_resource type="PackedScene" uid="uid://bgyeu4l642ej4" path="res://scenes/enemy.tscn" id="5_71j4m"]
 [ext_resource type="Script" uid="uid://c86x5ygb7cvvt" path="res://scripts/enemy_pool.gd" id="5_qfnet"]
 [ext_resource type="PackedScene" uid="uid://dnxv7swsoyk5o" path="res://scenes/hand.tscn" id="7_i7141"]
 [ext_resource type="Script" uid="uid://y70nnbarpmyt" path="res://scripts/audio_manager.gd" id="8_4mrxx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
+size = Vector2(92, 836)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7r4gi"]
+size = Vector2(92, 1088)
 
 [node name="world" type="Node2D" unique_id=1848787570]
 y_sort_enabled = true
 script = ExtResource("1_4wyf3")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1374904409]
-z_index = -1
-scale = Vector2(2, 2)
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=732482636]
+modulate = Color(0, 0, 0, 1)
+z_index = -5
+position = Vector2(0, 12.000019)
+scale = Vector2(1.4738878, 1.7261906)
+texture = ExtResource("2_4mrxx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2035327594]
+z_index = -5
+position = Vector2(0, 46)
+scale = Vector2(1.0436509, 1.0436507)
+texture = ExtResource("2_4mrxx")
+
+[node name="dealer_cards" type="Node2D" parent="." unique_id=1363876980 groups=["Dealer"]]
+
+[node name="walls" type="Node2D" parent="." unique_id=437815534]
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="walls" unique_id=1288730759]
+position = Vector2(-566, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/StaticBody2D2" unique_id=2014725230]
+shape = SubResource("RectangleShape2D_4s6jo")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="walls" unique_id=1935052238]
+position = Vector2(566, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/StaticBody2D3" unique_id=854291445]
+shape = SubResource("RectangleShape2D_4s6jo")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="walls" unique_id=1270723307]
+position = Vector2(0, -245)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/StaticBody2D4" unique_id=340563772]
+position = Vector2(11, -4.8082524e-07)
+shape = SubResource("RectangleShape2D_7r4gi")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="walls" unique_id=1666792253]
+position = Vector2(0, 337)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/StaticBody2D5" unique_id=1829382414]
+position = Vector2(17, -7.430936e-07)
+shape = SubResource("RectangleShape2D_7r4gi")
 
 [node name="player" parent="." unique_id=1543096276 instance=ExtResource("1_nnsk1")]
 position = Vector2(-6.1035156e-05, -7.6293945e-06)
@@ -60,9 +107,6 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "CHIPS:"
 
-[node name="enemy" parent="." unique_id=1750530679 instance=ExtResource("5_71j4m")]
-position = Vector2(247, 174)
-
 [node name="audio_manager" type="Node" parent="." unique_id=1212173555]
 script = ExtResource("8_4mrxx")
 
@@ -83,8 +127,11 @@ scale = Vector2(1.0737704, 1.3559784)
 polygon = PackedVector2Array(-60.00464, 41.18357, -32.99701, 40.446083, -35.790894, -31.088974, 41.506836, -25.926651, 37.781677, 39.70861, 67.58319, 42.658516, 66, -42, -56, -47)
 
 [node name="hand" parent="." unique_id=715708747 instance=ExtResource("7_i7141")]
-position = Vector2(-414, -278)
+position = Vector2(-414, -134)
 
 [node name="hand2" parent="." unique_id=820339988 instance=ExtResource("7_i7141")]
-position = Vector2(414, -278)
+position = Vector2(414, -134)
 id = 1
+
+[node name="cam" type="Camera2D" parent="." unique_id=1906735480]
+zoom = Vector2(0.8, 0.8)

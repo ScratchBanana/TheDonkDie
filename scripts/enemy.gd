@@ -30,6 +30,9 @@ var target_offset: Vector2 = Vector2.ZERO
 var player: CharacterBody2D = null
 var old_dir: Vector2 = Vector2.ZERO
 
+#--- runner variable ---#
+var direction: Vector2
+
 func _ready() -> void:
 	MessageBus.connect("pause_for_dialogue", die)
 
@@ -47,6 +50,9 @@ func spawn(pos: Vector2, t: int, p: CharacterBody2D):
 		player = p
 		velocity = Vector2.ZERO
 		old_dir = Vector2.ZERO
+	else:
+		direction = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)).normalized()
+		velocity = direction.normalized() * SPEED / 2
 
 func set_active(value: bool):
 	self.set_physics_process(value)
@@ -72,7 +78,13 @@ func _physics_process(delta: float) -> void:
 		old_dir = dir
 	else:
 		# runner logic!
-		pass
+		if (is_on_wall()):
+			velocity = velocity.bounce(get_wall_normal())
+		# for animations
+		if (velocity.x > 0):
+			sprite.flip_h = true
+		else:
+			sprite.flip_h = false
 	move_and_slide()
 	
 	if (!recovering):
@@ -96,7 +108,6 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 
 func die(value: bool):
 	MessageBus.emit_signal("reallocate_enemy", self)
-	MessageBus.emit_signal("collect_chips", chips_amount * 2)
 	anims.stop()
 	return
 

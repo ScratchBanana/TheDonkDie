@@ -7,11 +7,16 @@ class_name BossSmash extends State
 @export var idle_pos: Vector2
 @export var smash_particles: CPUParticles2D
 
+var id: int
 var player: CharacterBody2D
 var tween: Tween
 var wait_time: float
 
 func enter():
+	if (!MessageBus.is_connected("deactivate_hand", deactivate)):
+		MessageBus.connect("deactivate_hand", deactivate)
+	
+	id = enemy.get_id()
 	enemy.velocity = Vector2.ZERO
 	hitbox_collider.disabled = true
 	hurtbox.monitoring = false
@@ -37,6 +42,10 @@ func enter():
 	tween.kill()
 	
 	transition.emit(self, "boss_idle")
+
+func deactivate(hand_id: int):
+	if (hand_id == id):
+		transition.emit(self, "boss_idle")
 
 func tween_spawn_enemy(count: int):
 	for i in range(count):

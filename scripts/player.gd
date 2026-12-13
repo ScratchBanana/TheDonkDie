@@ -13,7 +13,6 @@ const ACCEL = 10.0
 @onready var shadow: Sprite2D = $shadow
 @onready var collider: Area2D = $hurtbox
 @onready var land_particles: CPUParticles2D = $land_particles
-@onready var cam: Camera2D = $Camera2D
 
 #--- jumping ---#
 var z_height: float = 0
@@ -32,12 +31,6 @@ var attack: float = 1.0
 var max_cool_down = 0.3 # time in sec
 var bullet_speed = 700.0
 
-#--- screen shake ---#
-var rand_strength: float = 20.0
-var shake_fade: float = 5.0
-var rng = RandomNumberGenerator.new()
-var shake_strength: float = 0.0
-
 var facing_dir: int = -1
 var old_facing_dir: int = -1
 
@@ -47,7 +40,6 @@ func _ready() -> void:
 	setup_stats()
 	connect("attacked", shoot)
 	MessageBus.connect("pause_for_dialogue", pause_input)
-	MessageBus.connect("shake_camera", camera_shake)
 
 func _physics_process(delta: float) -> void:
 	if (!can_input):
@@ -102,9 +94,6 @@ func _process(delta: float) -> void:
 	shadow.scale = Vector2(0.3, 0.1) * ((105.0 - z_height) / 105.0)
 	sprite.scale = lerp(sprite.scale, Vector2(2.0, 2.0), ACCEL * delta)
 	
-	if (shake_strength > 0):
-		shake_strength = lerpf(shake_strength, 0, shake_fade * delta)
-		cam.offset = random_offset()
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/upgrade_scene.tscn")
@@ -143,9 +132,3 @@ func setup_stats():
 
 func _on_cooldown_timer_timeout() -> void:
 	can_shoot = true
-
-func camera_shake():
-	shake_strength = rand_strength
-
-func random_offset() -> Vector2:
-	return Vector2(rng.randf_range(-shake_strength, shake_strength), rng.randf_range(-shake_strength, shake_strength))

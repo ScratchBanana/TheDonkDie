@@ -7,8 +7,8 @@ const CRANK_LEN = 80.0
 const AMP = 10.0
 const FREQ = 1.4
 
-const BASE_HIT_COST = 50
-const BASE_REDRAW_COST = 100
+const BASE_HIT_COST = 20
+const BASE_REDRAW_COST = 50
 const BASE_BUST_CHANCE = 0.1
 
 @onready var cam: Camera2D = $Camera2D

@@ -2,7 +2,7 @@ class_name BossIdle extends State
 
 const AMP = 20.0
 const FREQ = 1.0
-const ACCEL = 10.0
+const ACCEL = 8.0
 
 @export var enemy: CharacterBody2D
 @export var idle_pos: Vector2
@@ -34,15 +34,18 @@ func enter():
 	sprite.frame = 0
 	enemy.velocity = Vector2.ZERO
 	hit_box.set_deferred("disabled", true)
-	hurt_box.monitoring = false
+	hurt_box.set_deferred("monitoring", false)
+	sprite.position = idle_height
 	wait_time = GameData.dealer_idle_wait_time
 	if (active):
 		await get_tree().create_timer(wait_time).timeout
-		sprite.position = idle_height
-		transition.emit(self, "boss_chase")
-	else:
-		await get_tree().create_timer(wait_time).timeout
-		transition.emit(self, "boss_idle")
+		var rand = randi_range(0, 2)
+		if (rand == 0):
+			transition.emit(self, "boss_chase")
+		elif (rand == 1):
+			transition.emit(self, "boss_throw")
+		else:
+			transition.emit(self, "boss_swipe")
 
 func update(delta: float):
 	sprite.position = idle_height + Vector2.UP * AMP * sin(FREQ * tick)

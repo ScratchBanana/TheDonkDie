@@ -1,6 +1,6 @@
 extends Node
 
-const MAX_CAPACITY = 20
+const MAX_CAPACITY = 25
 
 var audio_streams: Array[AudioStreamPlayer]
 
