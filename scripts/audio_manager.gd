@@ -1,6 +1,6 @@
 extends Node
 
-const MAX_CAPACITY = 10
+const MAX_CAPACITY = 20
 
 var audio_streams: Array[AudioStreamPlayer]
 
@@ -23,12 +23,16 @@ func play_sfx(name: String):
 	match name:
 		"enemy_hit":
 			aud.stream = load("res://art/sfx/button_click.wav")
+		"boss_hit":
+			aud.stream = load("res://art/sfx/punch_sfx.mp3")
 		"player_jump":
 			aud.stream = load("res://art/sfx/jump_sfx.wav")
 		"player_land":
 			aud.stream = load("res://art/sfx/land_sfx.mp3")
 		"player_shoot":
 			aud.stream = load("res://art/sfx/clack_sfx.mp3")
+		"boss_slam":
+			aud.stream = load("res://art/sfx/table_slam_sfx.mp3")
 	aud.play()
 	await aud.finished
 	audio_streams.append(aud)

@@ -30,6 +30,9 @@ var target_offset: Vector2 = Vector2.ZERO
 var player: CharacterBody2D = null
 var old_dir: Vector2 = Vector2.ZERO
 
+func _ready() -> void:
+	MessageBus.connect("pause_for_dialogue", die)
+
 func spawn(pos: Vector2, t: int, p: CharacterBody2D):
 	set_active(true)
 	chips_amount = GameData.enemy_drop_value
@@ -90,6 +93,12 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 			anims.stop()
 			return
 		MessageBus.emit_signal("collect_chips", chips_amount)
+
+func die(value: bool):
+	MessageBus.emit_signal("reallocate_enemy", self)
+	MessageBus.emit_signal("collect_chips", chips_amount * 2)
+	anims.stop()
+	return
 
 func sprite_flash() -> void:
 	recovering = true

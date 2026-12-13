@@ -2,14 +2,29 @@
 
 [ext_resource type="Texture2D" uid="uid://dn86aeqkq5usd" path="res://icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://2waicxny3erd" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://wlqmsu0bfm0h" path="res://art/sprites/Dust-Particle.png" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://bh3hqikmuufkf" path="res://art/sprites/Player.png" id="4_dqkch"]
+
+[sub_resource type="Curve" id="Curve_qlg0r"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 14.736847), 0.0, 0.0, 0, 0, Vector2(1, 202.10526), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_g2els"]
+_data = [Vector2(0, 0.4327485), 0.0, 0.5907441, 0, 0, Vector2(0.98148143, 0.13157892), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_dqkch"]
+offsets = PackedFloat32Array(0, 0.77469134)
+colors = PackedColorArray(0.5196025, 0.6003287, 0.77734727, 1, 0.30138955, 0.30138952, 0.30138952, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
-size = Vector2(32, 32)
+size = Vector2(42, 53)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y53tw"]
-size = Vector2(30, 30)
+size = Vector2(36, 50)
 
-[node name="player" type="CharacterBody2D" unique_id=1543096276]
+[node name="player" type="CharacterBody2D" unique_id=1543096276 groups=["Player"]]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_g2els")
@@ -20,13 +35,32 @@ position = Vector2(0.2, -1.5000002)
 scale = Vector2(0.3, 0.0703125)
 texture = ExtResource("1_3vyb7")
 
+[node name="land_particles" type="CPUParticles2D" parent="." unique_id=1939434373]
+emitting = false
+amount = 5
+texture = ExtResource("3_qhqgy")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(12, 1)
+direction = Vector2(0, -1)
+spread = 90.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+angle_curve = SubResource("Curve_qlg0r")
+scale_amount_curve = SubResource("Curve_g2els")
+color_ramp = SubResource("Gradient_dqkch")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=474432721]
-position = Vector2(0, -16)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_3vyb7")
+position = Vector2(0, -26)
+scale = Vector2(2, 2)
+texture = ExtResource("4_dqkch")
+hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=224256626]
-position = Vector2(0, -16)
+position = Vector2(0, -26.5)
 shape = SubResource("RectangleShape2D_4s6jo")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=565446868]
@@ -37,6 +71,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=328178434]
+position = Vector2(0, -9)
 shape = SubResource("RectangleShape2D_y53tw")
 
 [node name="cooldown_timer" type="Timer" parent="." unique_id=1275737866]

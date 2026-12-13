@@ -7,19 +7,16 @@ func _ready() -> void:
 	GameData.connect("update_ui", update_ui)
 	update_ui()
 	
-	var test_arr: Array[String] = [
-		"Ohohoho you dare challenge me you bug?",
-		"You may have been able to stand your ground...",
-		"But let's see if you can handle my attacks when they're...",
-		"CRANKED",
-		"TO",
-		"ELEVEN!"
-	]
-	#await DialogueManager.open_dialogue("The Dealer", test_arr)
+	if (!GameData.player_died_yet):
+		await DialogueManager.open_dialogue("The Dealer", [
+			"Nyehehehehahahaha!",
+			"In your foolish pursuit of riches, you fell into my trap!",
+			"The wealth you owe me now is the reason you'll get clapped!",
+			"Only in defeating me, can you live debt free...",
+			"But that'll never happen! Now [shake rate=20.0 level=5 connected=1]DIE YOU BUG![/shake]",
+		])
 	
-	for i in range(10):
-		await get_tree().create_timer(1.0).timeout
-		MessageBus.emit_signal("spawn_enemy", Vector2(100, 100), 0)
+	MessageBus.emit_signal("activate_hand", 0)
 
 func update_ui():
 	chip_label.text = "Chips: " + str(GameData.chip_count)

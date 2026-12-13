@@ -2,9 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dn86aeqkq5usd" path="res://icon.svg" id="1_3q44q"]
 [ext_resource type="Script" uid="uid://o0kqm4qsv3lq" path="res://scripts/upgrade_scene.gd" id="1_bml3v"]
+[ext_resource type="Shader" uid="uid://bm3ojuerolr6x" path="res://art/ui/scrolling_bg.gdshader" id="2_www54"]
 [ext_resource type="Texture2D" uid="uid://b0iehlrpkuye6" path="res://art/sprites/Prize-Box.png" id="2_xcxr5"]
+[ext_resource type="Texture2D" uid="uid://blersm3rkoqiu" path="res://art/sprites/bg.png" id="3_2y1jf"]
 [ext_resource type="Texture2D" uid="uid://cqfogpq05d0mu" path="res://art/sprites/Crank-Prize-Box.png" id="3_xcxr5"]
 [ext_resource type="AudioStream" uid="uid://v2tp8lmgoq0" path="res://art/sfx/box_unlock_sfx.mp3" id="4_k6ira"]
+[ext_resource type="Texture2D" uid="uid://6pffl7e1c3v7" path="res://art/sprites/radial_burst.png" id="4_tl8oa"]
 [ext_resource type="AudioStream" uid="uid://dqclsiex6nern" path="res://art/sfx/light_click.mp3" id="5_k6ira"]
 [ext_resource type="FontFile" uid="uid://d01ertrngrr5s" path="res://art/fonts/VCR_OSD_MONO_1.001.ttf" id="6_2bn62"]
 [ext_resource type="AudioStream" uid="uid://ewev1ovkuqw6" path="res://art/sfx/card_flip.mp3" id="6_k735o"]
@@ -12,9 +15,27 @@
 [ext_resource type="FontFile" uid="uid://hix0xl51t4j7" path="res://art/fonts/PixelOperator.ttf" id="7_pm4ds"]
 [ext_resource type="AudioStream" uid="uid://743fcdwayrix" path="res://art/sfx/button_click.wav" id="8_l0kjk"]
 [ext_resource type="Texture2D" uid="uid://bouiwh66wmeek" path="res://art/sprites/Poker-Chip-Currency.png" id="9_n56xj"]
+[ext_resource type="AudioStream" uid="uid://u5blylkfw8g7" path="res://art/sfx/magic_twinkle_sfx.mp3" id="9_wu7kq"]
+[ext_resource type="AudioStream" uid="uid://chnj3eaxn7m8b" path="res://art/sfx/vine_boom_sfx.mp3" id="10_iglgs"]
 [ext_resource type="StyleBox" uid="uid://b7pdndqsjd7yx" path="res://art/ui/button.tres" id="10_w1e6j"]
 [ext_resource type="StyleBox" uid="uid://8pm43x3tcpnk" path="res://art/ui/button_press.tres" id="11_iko6q"]
 [ext_resource type="StyleBox" uid="uid://0uuqbqk0ef3j" path="res://art/ui/button_hover.tres" id="12_l0kjk"]
+[ext_resource type="Shader" uid="uid://cnif3c4w20ilt" path="res://art/ui/vignette.gdshader" id="12_www54"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tl8oa"]
+shader = ExtResource("2_www54")
+shader_parameter/rotate_degree = 13.80000020563656
+shader_parameter/move_degree = 23.70000035315844
+shader_parameter/speed = 1.0
+shader_parameter/scale = 0.2
+shader_parameter/gap = Vector2(0, 0)
+shader_parameter/node_scale = Vector2(2, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y53tw"]
+shader = ExtResource("12_www54")
+shader_parameter/alpha = 0.15
+shader_parameter/inner_radius = 0.0
+shader_parameter/outer_radius = 0.6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y53tw"]
 bg_color = Color(1, 1, 1, 1)
@@ -61,7 +82,6 @@ corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4s6jo"]
 bg_color = Color(0.945921, 0.38455313, 0.47294962, 1)
-skew = Vector2(0.15, 0)
 border_width_bottom = 5
 border_color = Color(0.7826734, 0.1310601, 0.36315584, 1)
 corner_radius_top_left = 8
@@ -71,7 +91,6 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iko6q"]
 bg_color = Color(0.78431374, 0.13333334, 0.3647059, 1)
-skew = Vector2(0.15, 0)
 border_color = Color(0.68581164, 0.35159785, 0.16203299, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
@@ -80,7 +99,6 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0kjk"]
 bg_color = Color(0.9552446, 0.5022645, 0.5323335, 1)
-skew = Vector2(0.15, 0)
 border_width_bottom = 5
 border_color = Color(0.9512734, 0.32930008, 0.44702822, 1)
 corner_radius_top_left = 8
@@ -90,7 +108,6 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w1e6j"]
 bg_color = Color(0.28993484, 0.6996845, 0.35153928, 1)
-skew = Vector2(0.15, 0)
 border_width_bottom = 5
 border_color = Color(0.13651693, 0.47698814, 0.2829809, 1)
 corner_radius_top_left = 8
@@ -100,7 +117,6 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n56xj"]
 bg_color = Color(0.13725491, 0.47843137, 0.28627452, 1)
-skew = Vector2(0.15, 0)
 border_color = Color(0.68581164, 0.35159785, 0.16203299, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
@@ -109,7 +125,6 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcxr5"]
 bg_color = Color(0.39331934, 0.73226845, 0.34758303, 1)
-skew = Vector2(0.15, 0)
 border_width_bottom = 5
 border_color = Color(0.21937904, 0.54615873, 0.30244344, 1)
 corner_radius_top_left = 8
@@ -156,16 +171,30 @@ _data = {
 }
 
 [node name="upgrade_scene" type="Node2D" unique_id=871497245]
+texture_filter = 2
 script = ExtResource("1_bml3v")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1705802254]
+texture_filter = 1
+material = SubResource("ShaderMaterial_tl8oa")
+scale = Vector2(48, 24)
+texture = ExtResource("3_2y1jf")
 
 [node name="box" type="Node2D" parent="." unique_id=1310873778]
 
+[node name="light" type="Sprite2D" parent="box" unique_id=1172533690]
+modulate = Color(1, 0.9895, 0.90999997, 0.60784316)
+texture_filter = 1
+texture = ExtResource("4_tl8oa")
+
 [node name="loot_box" type="Sprite2D" parent="box" unique_id=269021857]
+texture_filter = 1
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("2_xcxr5")
 hframes = 10
 
 [node name="crank" type="Sprite2D" parent="box" unique_id=1175259775]
+texture_filter = 1
 position = Vector2(102, 13)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_xcxr5")
@@ -190,10 +219,28 @@ volume_db = -12.316
 [node name="button_click_sfx" type="AudioStreamPlayer" parent="." unique_id=576174251]
 stream = ExtResource("8_l0kjk")
 
+[node name="hit_success_sfx" type="AudioStreamPlayer" parent="." unique_id=909111172]
+stream = ExtResource("9_wu7kq")
+volume_db = -15.0
+
+[node name="bust_sfx" type="AudioStreamPlayer" parent="." unique_id=1231911248]
+stream = ExtResource("10_iglgs")
+volume_db = -10.0
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1196484993]
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=782708156]
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="vignette" type="ColorRect" parent="CanvasLayer/Control" unique_id=349366715]
+material = SubResource("ShaderMaterial_y53tw")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dnxv7swsoyk5o"]
+
+[ext_resource type="Texture2D" uid="uid://btu8vpcpwt3bc" path="res://art/sprites/Dealer's-Hands.png" id="1_eyfoh"]
+[ext_resource type="Script" uid="uid://cyee0rv86nrwv" path="res://scenes/dealer_hand.gd" id="1_kdemd"]
+[ext_resource type="Script" uid="uid://ce2ssef1gisnf" path="res://scripts/states/state_machine.gd" id="2_cmdsa"]
+[ext_resource type="Texture2D" uid="uid://dn86aeqkq5usd" path="res://icon.svg" id="3_k7pjy"]
+[ext_resource type="Texture2D" uid="uid://wlqmsu0bfm0h" path="res://art/sprites/Dust-Particle.png" id="3_ligq1"]
+[ext_resource type="Script" uid="uid://hpaiy1rde0ag" path="res://scripts/states/boss_idle.gd" id="4_m1v21"]
+[ext_resource type="Script" uid="uid://3y0b1wnf0lg" path="res://scripts/states/boss_chase.gd" id="6_n04oe"]
+[ext_resource type="Script" uid="uid://b1xquakjectvt" path="res://scripts/states/boss_smash.gd" id="7_yinqy"]
+
+[sub_resource type="Curve" id="Curve_y1wyv"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 14.736847), 0.0, 0.0, 0, 0, Vector2(1, 202.10526), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_v24qn"]
+_data = [Vector2(0, 0.8128655), 0.0, 0.5907441, 0, 0, Vector2(1, 0.60597825), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_bfalx"]
+colors = PackedColorArray(0.5196025, 0.6003287, 0.77734727, 1, 0.30138955, 0.30138952, 0.30138952, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
+size = Vector2(216, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y53tw"]
+size = Vector2(168, 96)
+
+[node name="hand" type="CharacterBody2D" unique_id=820339988]
+collision_layer = 2
+script = ExtResource("1_kdemd")
+
+[node name="shadow" type="Sprite2D" parent="." unique_id=2079057466]
+modulate = Color(0, 0, 0, 0.22745098)
+scale = Vector2(1.296875, 0.46875)
+texture = ExtResource("3_k7pjy")
+
+[node name="land_particles" type="CPUParticles2D" parent="." unique_id=1442606900]
+position = Vector2(0, 6)
+emitting = false
+amount = 40
+texture = ExtResource("3_ligq1")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(170, 40)
+direction = Vector2(0, -1)
+spread = 54.36
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+angle_curve = SubResource("Curve_y1wyv")
+scale_amount_curve = SubResource("Curve_v24qn")
+color_ramp = SubResource("Gradient_bfalx")
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1661652466]
+position = Vector2(0, -159)
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=327247751]
+shape = SubResource("RectangleShape2D_4s6jo")
+
+[node name="hand_sprite" type="Sprite2D" parent="." unique_id=342985507]
+position = Vector2(0, -90)
+texture = ExtResource("1_eyfoh")
+offset = Vector2(0, -110)
+hframes = 4
+
+[node name="hitbox_collider" type="CollisionShape2D" parent="." unique_id=423274179]
+shape = SubResource("RectangleShape2D_y53tw")
+disabled = true
+
+[node name="state_machine" type="Node" parent="." unique_id=2127786270 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_cmdsa")
+initial_state = NodePath("boss_idle")
+
+[node name="boss_idle" type="Node" parent="state_machine" unique_id=1438345310 node_paths=PackedStringArray("enemy", "sprite", "hurt_box", "hit_box")]
+script = ExtResource("4_m1v21")
+enemy = NodePath("../..")
+idle_pos = Vector2(-414, -278)
+idle_height = Vector2(0, -200)
+sprite = NodePath("../../hand_sprite")
+hurt_box = NodePath("../../hurtbox")
+hit_box = NodePath("../../hitbox_collider")
+
+[node name="boss_chase" type="Node" parent="state_machine" unique_id=1380412157 node_paths=PackedStringArray("enemy", "sprite", "hurt_box", "hit_box")]
+script = ExtResource("6_n04oe")
+enemy = NodePath("../..")
+sprite = NodePath("../../hand_sprite")
+hurt_box = NodePath("../../hurtbox")
+hit_box = NodePath("../../hitbox_collider")
+
+[node name="boss_smash" type="Node" parent="state_machine" unique_id=1838572063 node_paths=PackedStringArray("enemy", "hitbox_collider", "hurtbox", "sprite", "smash_particles")]
+script = ExtResource("7_yinqy")
+enemy = NodePath("../..")
+hitbox_collider = NodePath("../../hitbox_collider")
+hurtbox = NodePath("../../hurtbox")
+sprite = NodePath("../../hand_sprite")
+idle_pos = Vector2(0, -200)
+smash_particles = NodePath("../../land_particles")
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]

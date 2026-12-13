@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://ctesjeyhergpu" path="res://scripts/bullet_pool.gd" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://bgyeu4l642ej4" path="res://scenes/enemy.tscn" id="5_71j4m"]
 [ext_resource type="Script" uid="uid://c86x5ygb7cvvt" path="res://scripts/enemy_pool.gd" id="5_qfnet"]
-[ext_resource type="Texture2D" uid="uid://btu8vpcpwt3bc" path="res://art/sprites/Dealer's-Hands.png" id="7_i7141"]
+[ext_resource type="PackedScene" uid="uid://dnxv7swsoyk5o" path="res://scenes/hand.tscn" id="7_i7141"]
 [ext_resource type="Script" uid="uid://y70nnbarpmyt" path="res://scripts/audio_manager.gd" id="8_4mrxx"]
 
 [node name="world" type="Node2D" unique_id=1848787570]
@@ -18,6 +18,7 @@ scale = Vector2(2, 2)
 
 [node name="player" parent="." unique_id=1543096276 instance=ExtResource("1_nnsk1")]
 position = Vector2(-6.1035156e-05, -7.6293945e-06)
+collision_mask = 9
 
 [node name="bullet_pool" type="Node2D" parent="." unique_id=1361881472]
 y_sort_enabled = true
@@ -60,22 +61,30 @@ theme_override_font_sizes/font_size = 24
 text = "CHIPS:"
 
 [node name="enemy" parent="." unique_id=1750530679 instance=ExtResource("5_71j4m")]
-position = Vector2(229, -46)
-
-[node name="hand1" type="Node2D" parent="." unique_id=528256531]
-position = Vector2(-353, -316)
-
-[node name="Sprite2D" type="Sprite2D" parent="hand1" unique_id=1866745190]
-texture = ExtResource("7_i7141")
-hframes = 4
-
-[node name="hand2" type="Node2D" parent="." unique_id=803057120]
-position = Vector2(353, -316)
-
-[node name="Sprite2D" type="Sprite2D" parent="hand2" unique_id=1533354973]
-texture = ExtResource("7_i7141")
-flip_h = true
-hframes = 4
+position = Vector2(247, 174)
 
 [node name="audio_manager" type="Node" parent="." unique_id=1212173555]
 script = ExtResource("8_4mrxx")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1121919865]
+position = Vector2(-993, 198)
+collision_layer = 8
+collision_mask = 5
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1673804837]
+position = Vector2(-7.5688477, -25.844017)
+scale = Vector2(1.0737704, 1.3559784)
+polygon = PackedVector2Array(-60.00464, 41.18357, -32.99701, 40.446083, -35.790894, -31.088974, 41.506836, -25.926651, 37.781677, 39.70861, 67.58319, 42.658516, 66, -42, -56, -47)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1985604167]
+position = Vector2(1.7136335e-07, 12.000015)
+rotation = 3.0935714
+scale = Vector2(1.0737704, 1.3559784)
+polygon = PackedVector2Array(-60.00464, 41.18357, -32.99701, 40.446083, -35.790894, -31.088974, 41.506836, -25.926651, 37.781677, 39.70861, 67.58319, 42.658516, 66, -42, -56, -47)
+
+[node name="hand" parent="." unique_id=715708747 instance=ExtResource("7_i7141")]
+position = Vector2(-414, -278)
+
+[node name="hand2" parent="." unique_id=820339988 instance=ExtResource("7_i7141")]
+position = Vector2(414, -278)
+id = 1

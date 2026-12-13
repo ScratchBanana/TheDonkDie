@@ -2,7 +2,6 @@
 
 [resource]
 bg_color = Color(0.80101, 0.5333291, 0.25314185, 1)
-skew = Vector2(0.15, 0)
 border_width_bottom = 5
 border_color = Color(0.68581164, 0.35159785, 0.16203299, 1)
 corner_radius_top_left = 8

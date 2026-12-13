@@ -16,17 +16,19 @@ func _ready() -> void:
 
 func _unhandled_input(_event: InputEvent) -> void:
 	if (Input.is_action_just_pressed("attack")):
-		if (!can_proceed and can_skip):
+		if (!can_proceed and can_skip and !skip):
 			skip = true
 		elif (can_proceed):
 			emit_signal("proceed")
 
 func open_dialogue(n: String, lines: Array[String]):
 	#--- initial setup + animation ---#
+	can_skip = false
+	skip = false
 	MessageBus.emit_signal("pause_for_dialogue", true)
 	speaker_name.text = n
+	dialogue_label.text = ""
 	can_proceed = false
-	can_skip = false
 	var tween: Tween = get_tree().create_tween().set_parallel(true)
 	tween.tween_property(speaker_name, "visible_characters", n.length(), 0.5).from(0)
 	tween.tween_property(speaker_name, "modulate:a", 1, 0.5).from(0)

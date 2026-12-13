@@ -60,6 +60,7 @@ texture = ExtResource("2_md0e3")
 hframes = 2
 
 [node name="hitbox" type="Area2D" parent="." unique_id=1555930947]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1212589954]
 position = Vector2(0, 1.5)

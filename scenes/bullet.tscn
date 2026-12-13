@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://om2gdlhso2mw"]
 
-[ext_resource type="Texture2D" uid="uid://dn86aeqkq5usd" path="res://icon.svg" id="1_mkf8s"]
 [ext_resource type="Script" uid="uid://cpr56cdhhsl24" path="res://scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="Texture2D" uid="uid://drgq8875igkfp" path="res://art/sprites/bullets.png" id="2_y25gk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
 
 [node name="bullet" type="CharacterBody2D" unique_id=863999764]
 collision_layer = 4
-collision_mask = 2
+collision_mask = 10
 motion_mode = 1
 script = ExtResource("1_y25gk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1988207353]
-scale = Vector2(0.140625, 0.140625)
-texture = ExtResource("1_mkf8s")
+texture = ExtResource("2_y25gk")
+hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=379908095]
 shape = SubResource("RectangleShape2D_4s6jo")
